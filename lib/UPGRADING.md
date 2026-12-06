@@ -1,5 +1,30 @@
 # core (subsystem) Upgrade notes
 
+## 4.5.17
+
+### Changed
+
+- PHPUnit teardown now restores the plugin manager's initial cache baseline using `\core\plugin_manager::phpunit_restore()`.
+
+  Calls to `\core\plugin_manager::reset_caches()` continue to fully invalidate plugin manager caches.
+
+  Tests that change plugin configuration or plugin discovery state should reset caches before those changes by calling `\core\plugin_manager::phpunit_reset();` or `\core\plugin_manager::reset_caches();`.
+
+  Note: This is already performed when calling `\advanced_testcase::add_mocked_plugintype()` and `\advanced_testcase::add_mocked_plugin()`.
+
+  For more information see [MDL-90264](https://tracker.moodle.org/browse/MDL-90264)
+- Cookie-authenticated REST API POST, PUT, PATCH and DELETE requests must include the current session key in the X-Moodle-Sesskey header. Missing or invalid keys receive HTTP 403. The core/fetch module supplies this header automatically. Anonymous requests without a session cookie do not require a session key.
+
+  For more information see [MDL-90728](https://tracker.moodle.org/browse/MDL-90728)
+
+## 4.5.16
+
+### Added
+
+- The behat steps `following "..." should download a file that:` and `following "..." in the "..." "..." should download a file that:` now accept an optional selector type, so a download can be triggered from any element, not just a link. For example: `following "Export as Moodle XML" "button" in the "#bulkactionsui-container" "css_element" should download a file that:`. Anything that submits a form is supported, and the form data is sent with the request as the browser would send it.
+
+  For more information see [MDL-86636](https://tracker.moodle.org/browse/MDL-86636)
+
 ## 4.5.14
 
 ### Added
