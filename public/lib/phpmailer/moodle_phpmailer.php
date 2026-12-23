@@ -63,6 +63,14 @@ class moodle_phpmailer extends \PHPMailer\PHPMailer\PHPMailer {
         } else {
             parent::setLE("\n");
         }
+
+        $this->SMTPOptions = [
+            'ssl' => [
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+                'allow_self_signed' => true,
+            ],
+        ];
     }
 
     /**
