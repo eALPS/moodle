@@ -117,6 +117,20 @@ class auth_plugin_shibboleth extends auth_plugin_base {
             // Make usename lowercase
             if ($key == 'username'){
                 $result[$key] = strtolower($this->get_first_string($_SERVER[$value]));
+            // set lastname value from shibboleth
+            } else if ($key == 'lastname'){
+                if ($_SERVER['eduPersonAffiliation'] == 'student') {
+                    $result[$key] = strtoupper($this->get_first_string($_SERVER['uid']));
+                } else {
+                    $result[$key] = mb_convert_kana($this->get_first_string($_SERVER['jasn']), 's') ;
+                }
+            // set firstname value from shibboleth
+            } else if ($key == 'firstname'){
+                if ($_SERVER['eduPersonAffiliation'] == 'student') {
+                    $result[$key] = $this->get_first_string($_SERVER['jasn']).' '.$this->get_first_string($_SERVER['jaGivenName']);
+                } else {
+                    $result[$key] = mb_convert_kana($this->get_first_string($_SERVER['jaGivenName']), 's') ;
+                }
             } else {
                 $result[$key] = $this->get_first_string($_SERVER[$value]);
             }
