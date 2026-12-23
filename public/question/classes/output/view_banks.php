@@ -87,7 +87,7 @@ class view_banks implements \templatable, \renderable {
         $cancreate = has_capability('moodle/course:manageactivities', context_course::instance($this->course->id));
 
         return [
-            'addqbank' => $cancreate ? $addqbanklink->export_for_template($output) : false,
+            'addqbank' => false,
             'hassharedbanks' => !empty($sharedbankscontext),
             'sharedbanks' => $sharedbankscontext,
             'hasprivatebanks' => !empty($privatebankscontext),
