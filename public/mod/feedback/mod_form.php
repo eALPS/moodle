@@ -67,6 +67,7 @@ class mod_feedback_mod_form extends moodleform_mod {
                            'anonymous',
                            get_string('anonymous_edit', 'feedback'),
                            $options);
+        $mform->setDefault('anonymous', FEEDBACK_ANONYMOUS_NO); // set FEEDBACK_ANONYMOUS_NO = 2 in public/mod/feedback/lib.php
 
         // check if there is existing responses to this feedback
         if (is_numeric($this->_instance) AND
