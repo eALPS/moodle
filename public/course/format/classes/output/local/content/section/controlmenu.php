@@ -93,7 +93,6 @@ class controlmenu extends basecontrolmenu {
 
         $controls = [];
 
-        $controls['view'] = $this->get_section_view_item();
 
         if (!$this->section->is_orphan()) {
             $controls['edit'] = $this->get_section_edit_item();
