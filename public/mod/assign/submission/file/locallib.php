@@ -68,7 +68,7 @@ class assign_submission_file extends assign_submission_plugin {
         global $CFG, $COURSE;
 
         if ($this->assignment->has_instance()) {
-            $defaultmaxfilesubmissions = $this->get_config('maxfilesubmissions');
+            $defaultmaxfilesubmissions = 1; # Set default to 1
             $defaultmaxsubmissionsizebytes = $this->get_config('maxsubmissionsizebytes');
             $defaultfiletypes = $this->get_config('filetypeslist');
         } else {
