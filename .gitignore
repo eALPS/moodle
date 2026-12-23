@@ -64,3 +64,14 @@ tsconfig.aliases.json
 
 # Ignore the types for AMD code.
 /.types
+
+/public/blocks/analytics_graphs/*
+/public/blocks/quickmail/*
+/public/course/format/topcoll/*
+/public/lib/editor/tiny/plugins/fontcolor/*
+/public/local/*
+/public/mod/questionnaire/*
+/public/mod/scheduler/*
+/public/question/type/gapfill/*
+/public/question/type/multichoiceset/*
+public/local/readme.txt
